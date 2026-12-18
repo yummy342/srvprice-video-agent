@@ -1,0 +1,10 @@
+# 发布包不带开发备份与日志
+*.bak*
+**/*.bak*
+**/*.log
+test/
+
+# 真实 cookie 数据永远不打进包（登录态在用户 home 的 cookies/ 目录）
+cookies/
+**/cookies-state.json
+**/state.cookies.json

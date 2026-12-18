@@ -1,0 +1,268 @@
+{
+  "registry_version": "2026.12.13.1",
+  "updated_at": "2026-12-12",
+  "sections": [
+    {
+      "id": "server",
+      "name": "服务器 / 云主机",
+      "one_liner": "按配置和三年总成本比价、选型、看优惠"
+    },
+    {
+      "id": "model",
+      "name": "大模型 / API",
+      "one_liner": "推荐模型、找免费额度、领取 API key"
+    },
+    {
+      "id": "domain",
+      "name": "域名 / 邮箱",
+      "one_liner": "域名各渠道首年与续费比价、邮箱配置"
+    },
+    {
+      "id": "site",
+      "name": "建站",
+      "one_liner": "建站流程、模板与上线前检查"
+    },
+    {
+      "id": "marketing",
+      "name": "营销发布",
+      "one_liner": "写推广稿、配图、发到你自己的平台账号并验证"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "server.compare",
+      "section": "server",
+      "name": "服务器节省方案",
+      "one_liner": "按配置与三年总成本比较云服务器，含新客优惠、续费价与套餐/节省建议。",
+      "triggers": [
+        "选服务器",
+        "服务器比价",
+        "买云主机",
+        "哪个云便宜"
+      ],
+      "status": "available",
+      "needs": [],
+      "human_gates": [],
+      "command": "srvprice-client prices --json",
+      "demo": "srvprice-client prices"
+    },
+    {
+      "id": "server.purchase",
+      "section": "server",
+      "name": "购买入口",
+      "one_liner": "打开厂商官网购买页并核对套餐，付款由用户本人完成",
+      "triggers": [
+        "帮我买服务器",
+        "下单",
+        "购买入口"
+      ],
+      "status": "beta",
+      "needs": [
+        "vendor_login"
+      ],
+      "human_gates": [
+        "payment"
+      ],
+      "command": "srvprice-client purchase open <plan-id> --yes",
+      "demo": "srvprice-client purchase list"
+    },
+    {
+      "id": "model.recommend",
+      "section": "model",
+      "name": "模型推荐",
+      "one_liner": "按任务类型推荐模型与平台，半自动切换，不代付",
+      "triggers": [
+        "推荐模型",
+        "用哪个大模型",
+        "模型选型"
+      ],
+      "status": "beta",
+      "needs": [],
+      "human_gates": [],
+      "command": "srvprice-client model vendors --all",
+      "demo": "srvprice-client model vendors"
+    },
+    {
+      "id": "model.freequota",
+      "section": "model",
+      "name": "免费额度接入",
+      "one_liner": "在厂商控制台领取免费额度，并生成到期提醒；登录/实名/验证码由你本人完成。",
+      "triggers": [
+        "领免费额度",
+        "白嫖 API",
+        "免费模型",
+        "找 API key"
+      ],
+      "status": "beta",
+      "needs": [
+        "vendor_login"
+      ],
+      "human_gates": [
+        "vendor_login",
+        "captcha"
+      ],
+      "command": "srvprice-client quota claim --vendor <vendor>",
+      "demo": "srvprice-client quota models --vendor <vendor>"
+    },
+    {
+      "id": "model.freequota_connect",
+      "section": "model",
+      "name": "添加免费额度",
+      "one_liner": "领取免费额度后自动抓 key 入 vault + tokenexchage 并上架（可自用/可买卖，额度用尽硬停）",
+      "triggers": [
+        "额度",
+        "领取",
+        "上架",
+        "接入"
+      ],
+      "status": "beta",
+      "needs": [
+        "vendor_login",
+        "bridge_up"
+      ],
+      "human_gates": [
+        "vendor_login",
+        "captcha"
+      ],
+      "command": "srvprice-client free connect --vendor <vendor>",
+      "demo": "srvprice-client free connect --dry-run"
+    },
+    {
+      "id": "model.free_models",
+      "section": "model",
+      "name": "免费模型接入",
+      "one_liner": "盘点各平台免费模型清单，并接入聚合/上架 tokenexchage（额度用尽硬停）。",
+      "triggers": [
+        "模型",
+        "免费",
+        "聚合"
+      ],
+      "status": "beta",
+      "needs": [],
+      "human_gates": [],
+      "command": "srvprice-client free connect --all --dry-run",
+      "demo": "srvprice-client free connect --dry-run"
+    },
+    {
+      "id": "domain.compare",
+      "section": "domain",
+      "name": "域名比价",
+      "one_liner": "域名各渠道首年、续费与转移价对比",
+      "triggers": [
+        "域名比价",
+        "买域名",
+        "域名续费"
+      ],
+      "status": "available",
+      "needs": [],
+      "human_gates": [],
+      "command": "srvprice-client compare <domain> --json",
+      "demo": "srvprice-client compare example.com"
+    },
+    {
+      "id": "site.guide",
+      "section": "site",
+      "name": "建站方案",
+      "one_liner": "从选型到上线前的检查清单与模板建议",
+      "triggers": [
+        "怎么建站",
+        "建站流程",
+        "网站上线"
+      ],
+      "status": "coming_soon",
+      "needs": [],
+      "human_gates": [],
+      "command": "",
+      "demo": ""
+    },
+    {
+      "id": "marketing.publish",
+      "section": "marketing",
+      "name": "营销发布新建",
+      "one_liner": "写推广稿/配图并发布到你自己的平台账号（默认草稿，回抓验证）；登录与发布由你本人确认。",
+      "triggers": [
+        "帮我推广",
+        "发文章",
+        "做 GEO",
+        "宣传一下我的产品",
+        "多平台发布"
+      ],
+      "status": "beta",
+      "needs": [
+        "extension",
+        "platform_login"
+      ],
+      "human_gates": [
+        "platform_login",
+        "captcha",
+        "final_publish_confirm"
+      ],
+      "command": "srvprice-client marketing run --new --product \"<product>\" --audience \"<audience>\" --platforms <a,b> --confirm",
+      "demo": "srvprice-client marketing demo",
+      "pipeline": "pipelines/marketing-publish.json"
+    },
+    {
+      "id": "marketing.demo",
+      "section": "marketing",
+      "name": "营销试跑",
+      "one_liner": "不登录、不真发，先出一份发布计划和示例稿预览",
+      "triggers": [
+        "试试营销",
+        "先看看能发什么"
+      ],
+      "status": "available",
+      "needs": [],
+      "human_gates": [],
+      "command": "srvprice-client marketing demo",
+      "demo": "srvprice-client marketing demo"
+    },
+    {
+      "id": "marketing.workflow",
+      "section": "marketing",
+      "name": "固定发布 workflow",
+      "one_liner": "按固定状态机把文章发到多个平台：能自动的平台发布并校验 URL，其余建草稿打开 Chrome 等人工点发布；账本落盘。",
+      "triggers": [
+        "每天发布",
+        "自动发布",
+        "把这篇文章发出去",
+        "按流程发",
+        "定时发布"
+      ],
+      "status": "available",
+      "needs": [
+        "extension",
+        "platform_login"
+      ],
+      "human_gates": [
+        "platform_login",
+        "sms",
+        "captcha",
+        "manual_publish"
+      ],
+      "command": "srvprice-client workflow run --today",
+      "demo": "srvprice-client workflow config"
+    },
+    {
+      "id": "model.savings_plan",
+      "name": "大模型节省方案",
+      "section": "model",
+      "status": "beta",
+      "one_liner": "指定模型找省钱方案：免费额度/资源包/节省计划/tokenexchage 在售/Token Plan，附价格快照与建议。",
+      "triggers": [
+        "节省方案",
+        "模型省钱",
+        "指定模型",
+        "资源包",
+        "节省计划",
+        "Token Plan",
+        "哪个套餐便宜"
+      ],
+      "human_gates": [
+        "vendor_login",
+        "payment"
+      ],
+      "command": "srvprice-client plan find --model <model>",
+      "demo": "srvprice-client plan find --model qwen4-max"
+    }
+  ]
+}

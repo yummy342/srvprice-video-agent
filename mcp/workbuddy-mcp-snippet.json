@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "srvprice-video": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["C:/srvprice-video-agent/app/bin/srvprice-video-mcp.js"],
+      "description": "视频多账号发布（本地弹窗选 账号×平台）"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "srvprice-video-agent",
+  "version": "0.2.20",
+  "description": "srvprice 视频多账号发布专包：只开放 video 命令族（抖音/小红书/视频号/快手/B站 成片发布 + 账号矩阵 + 互赞互评队列）+ video MCP + 浏览器扩展桥",
+  "type": "commonjs",
+  "bin": {
+    "srvprice-video": "bin/srvprice-client.js",
+    "srvprice-video-mcp": "bin/srvprice-video-mcp.js"
+  },
+  "scripts": {
+    "start": "node bin/srvprice-client.js start",
+    "test": "node --test test/videopublish.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "extension/",
+    "flows/",
+    "pipelines/",
+    "data/",
+    "docs/",
+    "README.md",
+    "LICENSE",
+    "tools/",
+    "scripts/",
+    "!tools/print-vault-env.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yummy342/srvprice-video-agent.git",
+    "directory": "app"
+  },
+  "homepage": "https://github.com/yummy342/srvprice-video-agent",
+  "keywords": [
+    "srvprice",
+    "video",
+    "video-publish",
+    "douyin",
+    "xiaohongshu",
+    "bilibili",
+    "kuaishou",
+    "weixin-channels",
+    "browser-extension",
+    "agent",
+    "mcp",
+    "multi-platform"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "dependencies": {
+    "ws": "^8.23.0",
+    "csdn-article-sync-mcp": "1.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
