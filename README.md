@@ -14,4 +14,6 @@
    ```
    完整版 srvprice-client（服务器/模型/建站/营销等）请装 `srvprice-client`。
 
-代码在 `app/`（`srvprice-video-agent@0.2.20` = fork 自 `srvprice-client@0.2.20`，CLI 锁死只开放 `video` 子命令）。
+代码在 `app/`（`srvprice-video-agent@0.2.22` = fork 自 `srvprice-client@0.2.22`，CLI 锁死只开放 `video` 子命令）。
+
+模型支持包：`srvprice-video support [--json]`（随包 `app/data/model-support.json`，视频线脚本/配音/视频等角色的默认模型、免费/付费与可用性）。

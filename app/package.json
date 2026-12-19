@@ -1,6 +1,6 @@
 {
   "name": "srvprice-video-agent",
-  "version": "0.2.20",
+  "version": "0.2.22",
   "description": "srvprice 视频多账号发布专包：只开放 video 命令族（抖音/小红书/视频号/快手/B站 成片发布 + 账号矩阵 + 互赞互评队列）+ video MCP + 浏览器扩展桥",
   "type": "commonjs",
   "bin": {
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node bin/srvprice-client.js start",
-    "test": "node --test test/videopublish.test.js",
+    "test": "node --test test/videopublish.test.js test/videoengage.test.js test/model-support.test.js",
     "prepublishOnly": "npm test"
   },
   "files": [

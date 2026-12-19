@@ -137,18 +137,28 @@ MCP 配置示例（绝对路径）：
 3. 先 `video accounts login` 登录账号并 `save`；再测试 `video add --dir <测试任务> --dry-run`。
 4. Windows 计划任务需存在 `srvprice-video-publish-tick`（每分钟 `video tick --live`）；没有的话让用户手动 `video tick --live`，或注册计划任务。
 
-## 6. 互赞/互评（可选，风险高）
+## 6. 互赞/互评/回复/发现（可选，风险高）
 
 队列命令（具体见 `app/docs/video-publish.md`）：
 
 ```bash
 node "<BUNDLE>/app/bin/srvprice-client.js" video engage add --platform xiaohongshu --url "<笔记链接(xsec_token)>" \
   --accounts phone1,phone2 --like --comments "很实用||讲得清楚" --stagger-seconds 60
+node "<BUNDLE>/app/bin/srvprice-client.js" video engage add --platform douyin --url "<视频链接>" \
+  --accounts phone1 --comments "回复文案" --reply-latest        # 或 --reply-keyword / --reply-comment-id
 node "<BUNDLE>/app/bin/srvprice-client.js" video engage tick --live --limit 1
 node "<BUNDLE>/app/bin/srvprice-client.js" video engage list
+node "<BUNDLE>/app/bin/srvprice-client.js" video engage comments --platform douyin --url "<视频链接>"   # 只读抓评论
+node "<BUNDLE>/app/bin/srvprice-client.js" video engage discover --platform douyin --query "关键词"     # 只读找同类，写候选
+node "<BUNDLE>/app/bin/srvprice-client.js" video engage candidates list
+node "<BUNDLE>/app/bin/srvprice-client.js" video engage candidates approve <ids>   # 审批后才入队
+node "<BUNDLE>/app/bin/srvprice-client.js" video engage policy                     # 日限/间隔/冷却
 ```
 
-平台风控严格；XHS 账号已冻结，互动自动化默认停用；不要自动高频刷。
+- 外部引流（source=discover / --from-candidates）默认 draft，须 `candidates approve` 后才执行；文案禁带链接/手机号/微信号/二维码。
+- 每账号每日默认 comment 10 / reply 15 / like 30，最小间隔 90s；needs_login/needs_sms 只冷却触发账号。
+- 视频号网页端评论入口待实测，当前标记 manual，不做自动互动。
+- 平台风控严格；XHS 账号已冻结，互动自动化默认停用；不要自动高频刷。
 
 ## 7. 硬规则（必须遵守）
 
